@@ -1,0 +1,40 @@
+services:
+  stirling-pdf:
+    image: docker.stirlingpdf.com/stirlingtools/stirling-pdf:latest
+    container_name: stirling-pdf
+    restart: unless-stopped
+
+    ports:
+      - "${APP_BIND:-127.0.0.1}:${APP_PORT:-8080}:8080"
+
+    environment:
+      TZ: Asia/Shanghai
+      JAVA_TOOL_OPTIONS: "-Xmx${JVM_MAX_HEAP:-640m} -XX:MaxMetaspaceSize=256m -XX:+UseSerialGC"
+      SYSTEM_DEFAULTLOCALE: zh_CN
+      LANGS: zh_CN,en_GB
+      SYSTEM_MAXFILESIZE: "200"
+      SYSTEM_GOOGLEVISIBILITY: "false"
+      METRICS_ENABLED: "false"
+
+    volumes:
+      - ./data/configs:/configs
+      - ./data/logs:/logs
+      - ./data/pipeline:/pipeline
+      - ./data/tessdata:/usr/share/tesseract-ocr/5/tessdata
+
+    mem_limit: ${CONTAINER_MEM_LIMIT:-1000m}
+    memswap_limit: 2500m
+    oom_score_adj: 300
+
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8080/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

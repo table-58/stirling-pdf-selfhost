@@ -1,0 +1,15 @@
+# 本地配置（含端口与堆大小），不要提交
+.env
+
+# 运行时数据：配置、日志、OCR 语言包、处理结果
+data/
+
+# 备份产物
+*.tgz
+backup-*.tar.gz
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+*.swp
+*.log
