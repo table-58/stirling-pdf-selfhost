@@ -9,6 +9,8 @@
 
 ![Stirling PDF 主界面：左侧文件库，右侧工具列表](docs/images/home.png)
 
+部署过程踩了三个坑（YAML 缩进丢失、双配置冲突、Error 1033），完整排查记录见 **[docs/05-case-study.md](docs/05-case-study.md)** —— 如果你卡在 1033，先看这篇。
+
 ---
 
 ## 特性
@@ -83,7 +85,8 @@ cd /root/stirling-pdf-selfhost && sudo bash install.sh
     ├── 01-install.md            # 手把手安装（逐步 + 成功标志）
     ├── 02-cloudflare-tunnel.md  # 隧道方案（含 3 个经典坑）
     ├── 03-cloudflare-dns-proxy.md # 域名橙云方案
-    └── 04-troubleshooting.md    # 报错索引：1033 / 502 / 413 / OOM
+    ├── 04-troubleshooting.md    # 报错索引：1033 / 502 / 413 / OOM
+    └── 05-case-study.md         # 实战复盘：3 段故障的排查思路
 ```
 
 ---
