@@ -7,7 +7,7 @@
 
 但它的官方文档偏产品化，实际部署时有几个坑（内存参数、反向代理、Cloudflare 隧道的配置缩进）散落在各个页面。这个仓库把踩过的坑固化成可复用的文件。
 
-![Stirling PDF 主界面](docs/images/home.png)
+![Stirling PDF 主界面：左侧文件库，右侧工具列表](docs/images/home.png)
 
 ---
 
